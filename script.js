@@ -1015,17 +1015,16 @@ document.addEventListener('DOMContentLoaded', () => {
       checkboxValue: 'Brand Identity'
     },
     ai: {
-      eyebrow: 'GENERATIVE PIPELINES & AI ASSETS',
-      title: 'AI Content Design & Neural Workflows',
-      summary: 'Leveraging cutting-edge Midjourney, FLUX, and neural super-resolution pipelines to generate photorealistic backgrounds, futuristic mockups, and rapid concept prototypes.',
+      title: 'AI Video Generation & Editing',
+      summary: 'I use Opus, Kling, H3, MiniMax, and Seedance to generate original footage and edit it into videos for brands, businesses, and creators. From product showcases to short-form promos, I can build a video from your brief or blend AI-generated shots with footage you\u2019ve already filmed.',
       checklist: [
-        'Custom prompt engineering & bespoke concept rendering',
-        'High-fidelity 3D and surreal product mockup generation',
-        'Neural upscaling to pristine 4K print and web resolution',
-        'Rapid campaign prototyping delivered in hours instead of weeks',
-        'AI asset retouching, compositing & color integration'
+        'Visual concepts and shot planning based on your brief',
+        'AI-generated product scenes, backgrounds, and supporting footage',
+        'Editing that blends generated shots with existing footage',
+        'Colour matching, sound design, captions, and on-screen text',
+        'Widescreen and vertical versions for your chosen platforms'
       ],
-      outcome: 'Boundary-pushing visual concepts that differentiate your campaigns from generic stock photography at a fraction of standard production timelines.',
+      outcome: 'Ready-to-publish videos with custom visuals, consistent styling, and editing that keeps the focus on your product or message.',
       checkboxValue: 'AI Content Design'
     },
     printables: {

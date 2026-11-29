@@ -1826,7 +1826,7 @@ document.addEventListener('DOMContentLoaded', () => {
       eyebrow: "CREATOR TALKING-HEAD",
       tagline: "24-second creator reel with fast kinetic captions that animate word by word to keep the pace high.",
       image: "assets/proj_12_creator_poster.jpg",
-      video: "assets/proj_12_creator.mp4",
+      video: "assets/proj_12_creator.mp4?v=2",
       sensor: "Vertical 9:16 · Studio Desk Setup · Moody Practicals",
       palette: [
         { hex: '#121213', name: 'Studio Black' },

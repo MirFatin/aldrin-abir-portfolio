@@ -968,7 +968,6 @@ document.addEventListener('DOMContentLoaded', () => {
         'Captions for spoken content and on-screen text to highlight key product features',
         'Widescreen and vertical edits for YouTube, websites, and social media'
       ],
-      outcomeTitle: 'What you’ll receive',
       outcome: 'Ready-to-publish talking head videos and product showcases, delivered in the formats you need for your website, online store, and social channels.',
       ctaLabel: 'Start a Video Project',
       checkboxValue: 'Video Production'
@@ -984,7 +983,6 @@ document.addEventListener('DOMContentLoaded', () => {
         'Cinematic color grading & contrast curve balancing',
         'Platform-optimized exports in 9:16, 16:9, and 1:1 ratios'
       ],
-      outcomeTitle: 'What you will receive',
       outcome: 'Ready-to-publish videos edited to grab attention of audience, keep viewers watching, and give them a clear reason to take the next step.',
       checkboxValue: 'Video Editing'
     },
@@ -1013,7 +1011,6 @@ document.addEventListener('DOMContentLoaded', () => {
         'Social media avatars, banners, and digital asset templates',
         'Comprehensive Brand Book that your team can actually execute'
       ],
-      outcomeTitle: 'What you receive',
       outcome: 'A distinct, unmistakable identity that your market instantly recognizes before reading your name.',
       checkboxValue: 'Brand Identity'
     },
@@ -1074,7 +1071,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (serviceDrawerCtaLabel) serviceDrawerCtaLabel.textContent = data.ctaLabel || `Start a Project with ${data.checkboxValue}`;
     // Optional per-service section headings (others keep the defaults)
     if (serviceDrawerIncludedTitle) serviceDrawerIncludedTitle.textContent = data.includedTitle || "WHAT'S INCLUDED";
-    if (serviceDrawerOutcomeTitle) serviceDrawerOutcomeTitle.textContent = data.outcomeTitle || 'WHAT YOU END UP WITH';
+    if (serviceDrawerOutcomeTitle) serviceDrawerOutcomeTitle.textContent = data.outcomeTitle || 'What you\u2019ll receive';
 
     if (serviceDrawerChecklist) {
       serviceDrawerChecklist.innerHTML = '';

@@ -551,14 +551,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const aboutSoundOffIcon = document.getElementById('aboutSoundOffIcon');
 
   if (aboutProcessVideo) {
-    // Autoplay guarantee muted
+    // Muted; playback starts when it scrolls into view (see section 28)
     aboutProcessVideo.muted = true;
-    const playPromise = aboutProcessVideo.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        updateAboutPlayUI(false);
-      });
-    }
 
     function updateAboutPlayUI(isPlaying) {
       if (aboutPlayToggle) {
@@ -1264,6 +1258,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let dragStartX = 0;
     let dragStartTime = 0;
     let currentDragOffset = 0;
+    let stageInView = false;
 
     if (counterTotal) {
       counterTotal.textContent = String(_r).padStart(2, '0');
@@ -1309,7 +1304,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isCentre) {
           slide.classList.add('is-centre');
           slide.setAttribute('aria-current', 'true');
-          if (vid && !isDirect && vid.paused) {
+          if (vid && !isDirect && vid.paused && stageInView) {
             vid.play().catch(() => {});
           }
         } else {
@@ -1461,6 +1456,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initial render
     renderSlidePositions(0, false);
+
+    // Only download/play the centre video while the carousel is on screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          stageInView = entry.isIntersecting;
+          const centreVid = stage.querySelector('.work-slide.is-centre video');
+          if (!centreVid) return;
+          if (stageInView) {
+            if (centreVid.paused) centreVid.play().catch(() => {});
+          } else if (!centreVid.paused) {
+            centreVid.pause();
+          }
+        });
+      }, { threshold: 0.15 }).observe(stage);
+    } else {
+      stageInView = true;
+      renderSlidePositions(0, false);
+    }
   }
 
   initProjectsCoverflow();
@@ -2116,7 +2130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     phoneVideo.muted = true;
     phoneVideo.playsInline = true;
     phoneVideo.setAttribute('webkit-playsinline', 'true');
-    phoneVideo.play().catch(() => {});
+    // Playback starts when it scrolls into view (see section 28)
 
     function togglePhonePlayback() {
       if (typeof audioFx !== 'undefined') audioFx.playClick();
@@ -2151,53 +2165,59 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   initPhoneMockupController();
 
-  /* ── 28. Universal Mobile Video Autoplay & Intersection Engine ── */
+  /* ── 28. Lazy Video Autoplay Engine ──────────────────────────
+     Looping background videos (data-autoplay) use preload="none" in the
+     HTML, so nothing downloads at page load. Each one starts when it
+     scrolls into view and pauses when it leaves, so only on-screen
+     videos use bandwidth. A video the visitor paused stays paused. */
   function initUniversalMobileVideoAutoplay() {
-    const mediaVideos = document.querySelectorAll('video');
+    const isAutoLoop = (v) =>
+      v.hasAttribute('autoplay') || v.hasAttribute('data-autoplay') ||
+      v.classList.contains('phone-screen-video') || v.classList.contains('nle-monitor-video');
 
-    mediaVideos.forEach(v => {
-      if (v.hasAttribute('autoplay') || v.classList.contains('phone-screen-video') || v.classList.contains('nle-monitor-video')) {
-        v.muted = true;
-        v.playsInline = true;
-        v.setAttribute('webkit-playsinline', 'true');
-        v.play().catch(() => {});
-      }
+    const loopVideos = Array.from(document.querySelectorAll('video')).filter(isAutoLoop);
+    const visible = new Set();
+
+    loopVideos.forEach(v => {
+      v.muted = true;
+      v.playsInline = true;
+      v.setAttribute('webkit-playsinline', 'true');
+      v.addEventListener('playing', () => { v._started = true; });
     });
 
-    if ('IntersectionObserver' in window) {
-      const looperObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          const vid = entry.target;
-          if (entry.isIntersecting) {
-            if (vid.paused && (vid.hasAttribute('autoplay') || vid.classList.contains('phone-screen-video') || vid.classList.contains('nle-monitor-video'))) {
-              vid.muted = true;
-              vid.playsInline = true;
-              vid.play().catch(() => {});
-            }
-          }
-        });
-      }, { threshold: 0.15 });
-
-      mediaVideos.forEach(v => {
-        if (v.hasAttribute('autoplay') || v.classList.contains('phone-screen-video') || v.classList.contains('nle-monitor-video')) {
-          looperObserver.observe(v);
-        }
-      });
-    }
-
-    // Touch, Pointer, and Scroll Gesture Unlocker for iOS Safari and Android Chrome
-    const unlockVideosOnGesture = () => {
-      mediaVideos.forEach(v => {
-        if (v.hasAttribute('autoplay') || v.classList.contains('phone-screen-video') || v.classList.contains('nle-monitor-video')) {
-          if (v.paused) {
-            v.muted = true;
-            v.playsInline = true;
-            v.play().catch(() => {});
-          }
-        }
-      });
+    const startVideo = (v) => {
+      // Start if it never played, or if we paused it for being off screen
+      if (v.paused && (!v._started || v._autoPaused)) {
+        v._autoPaused = false;
+        v.play().catch(() => {});
+      }
     };
 
+    if (!('IntersectionObserver' in window)) {
+      loopVideos.forEach(startVideo);
+      return;
+    }
+
+    const looperObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const vid = entry.target;
+        if (entry.isIntersecting) {
+          visible.add(vid);
+          startVideo(vid);
+        } else {
+          visible.delete(vid);
+          if (!vid.paused) {
+            vid._autoPaused = true;
+            vid.pause();
+          }
+        }
+      });
+    }, { threshold: 0.15 });
+
+    loopVideos.forEach(v => looperObserver.observe(v));
+
+    // iOS Safari / Android Chrome: retry on-screen videos after the first gesture
+    const unlockVideosOnGesture = () => visible.forEach(startVideo);
     ['touchstart', 'touchend', 'pointerdown', 'scroll'].forEach(evt => {
       window.addEventListener(evt, unlockVideosOnGesture, { passive: true, once: true });
     });

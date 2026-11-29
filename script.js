@@ -551,14 +551,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const aboutSoundOffIcon = document.getElementById('aboutSoundOffIcon');
 
   if (aboutProcessVideo) {
-    // Autoplay guarantee muted
+    // Muted; playback starts when it scrolls into view (see section 28)
     aboutProcessVideo.muted = true;
-    const playPromise = aboutProcessVideo.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        updateAboutPlayUI(false);
-      });
-    }
 
     function updateAboutPlayUI(isPlaying) {
       if (aboutPlayToggle) {
@@ -964,22 +958,23 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── 15. Service Detail Slide-Over Drawer Modal ────────────── */
   const serviceData = {
     production: {
-      eyebrow: 'CINEMATOGRAPHY & LIGHTING',
-      title: 'Commercial & Social Video Production',
-      summary: 'From concept and shot-listing to final on-set filming, we capture cinematic 4K footage engineered to make your brand look world-class across platforms.',
+      title: 'Talking Head Videos & Product Videography',
+      summary: 'I shoot and edit talking head videos and high-impact product showcases for brands, businesses, and creators. I help you deliver your message clearly on camera and bring your products to life with striking hero shots, detailed close-ups, and footage that shows how they work.',
+      includedTitle: 'What’s included',
       checklist: [
-        '4K multi-angle cinematography & camera direction',
-        'Studio lighting, wireless lavalier & boom sound recording',
-        'Storyboarding, concept direction & talent framing',
-        'High-resolution B-roll packages & product hero closeups',
-        'Platform-compliant filming for both 16:9 and 9:16 vertical'
+        'Talking head filming with professional lighting, clear audio, and on-camera direction',
+        'Product showcase filming with styled hero shots, detail close-ups, and in-use demonstrations',
+        'Video editing with purposeful pacing, colour correction, and audio cleanup',
+        'Captions for spoken content and on-screen text to highlight key product features',
+        'Widescreen and vertical edits for YouTube, websites, and social media'
       ],
-      outcome: 'Pristine, broadcast-grade footage captured right the first time, giving you a comprehensive asset library ready for high-retention post-production.',
+      outcome: 'Ready-to-publish talking head videos and product showcases, delivered in the formats you need for your website, online store, and social channels.',
+      ctaLabel: 'Start a Video Project',
       checkboxValue: 'Video Production'
     },
     editing: {
       eyebrow: 'POST-PRODUCTION & STORYTELLING',
-      title: 'Retention-Driven Creative Video Editing',
+      title: 'Post-Production, Storytelling & Creative Video Editing',
       summary: 'We transform raw footage into viral-ready short-form reels, high-converting social ads, and compelling long-form YouTube episodes optimized for algorithmic watch time.',
       checklist: [
         'Dynamic pacing, narrative rhythm & hook-first structuring',
@@ -988,12 +983,12 @@ document.addEventListener('DOMContentLoaded', () => {
         'Cinematic color grading & contrast curve balancing',
         'Platform-optimized exports in 9:16, 16:9, and 1:1 ratios'
       ],
-      outcome: 'Content that stops the scroll within 3 seconds, sustains audience watch-time, and drives viewers to take immediate action.',
+      outcome: 'Ready-to-publish videos edited to grab attention of audience, keep viewers watching, and give them a clear reason to take the next step.',
       checkboxValue: 'Video Editing'
     },
     content: {
       eyebrow: 'VISUAL DESIGN & CONVERSION',
-      title: 'Static Social Creatives & High-CTR Ads',
+      title: 'Visual Design Static Creatives & High-CTR Ads',
       summary: 'Eye-catching static visual assets designed specifically for Instagram feeds, LinkedIn thought leadership, and Meta paid advertising campaigns.',
       checklist: [
         'Multi-slide educational and narrative Instagram carousels',
@@ -1058,6 +1053,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const serviceDrawerOutcome = document.getElementById('serviceDrawerOutcome');
   const serviceDrawerCtaBtn = document.getElementById('serviceDrawerCtaBtn');
   const serviceDrawerCtaLabel = document.getElementById('serviceDrawerCtaLabel');
+  const serviceDrawerIncludedTitle = document.getElementById('serviceDrawerIncludedTitle');
+  const serviceDrawerOutcomeTitle = document.getElementById('serviceDrawerOutcomeTitle');
 
   let currentActiveServiceId = null;
 
@@ -1071,7 +1068,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (serviceDrawerTitle) serviceDrawerTitle.textContent = data.title;
     if (serviceDrawerSummary) serviceDrawerSummary.textContent = data.summary;
     if (serviceDrawerOutcome) serviceDrawerOutcome.textContent = data.outcome;
-    if (serviceDrawerCtaLabel) serviceDrawerCtaLabel.textContent = `Start a Project with ${data.checkboxValue}`;
+    if (serviceDrawerCtaLabel) serviceDrawerCtaLabel.textContent = data.ctaLabel || `Start a Project with ${data.checkboxValue}`;
+    // Optional per-service section headings (others keep the defaults)
+    if (serviceDrawerIncludedTitle) serviceDrawerIncludedTitle.textContent = data.includedTitle || "WHAT'S INCLUDED";
+    if (serviceDrawerOutcomeTitle) serviceDrawerOutcomeTitle.textContent = data.outcomeTitle || 'What you\u2019ll receive';
 
     if (serviceDrawerChecklist) {
       serviceDrawerChecklist.innerHTML = '';
@@ -1264,6 +1264,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let dragStartX = 0;
     let dragStartTime = 0;
     let currentDragOffset = 0;
+    let stageInView = false;
 
     if (counterTotal) {
       counterTotal.textContent = String(_r).padStart(2, '0');
@@ -1309,7 +1310,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isCentre) {
           slide.classList.add('is-centre');
           slide.setAttribute('aria-current', 'true');
-          if (vid && !isDirect && vid.paused) {
+          if (vid && !isDirect && vid.paused && stageInView) {
             vid.play().catch(() => {});
           }
         } else {
@@ -1461,6 +1462,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initial render
     renderSlidePositions(0, false);
+
+    // Only download/play the centre video while the carousel is on screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          stageInView = entry.isIntersecting;
+          const centreVid = stage.querySelector('.work-slide.is-centre video');
+          if (!centreVid) return;
+          if (stageInView) {
+            if (centreVid.paused) centreVid.play().catch(() => {});
+          } else if (!centreVid.paused) {
+            centreVid.pause();
+          }
+        });
+      }, { threshold: 0.15 }).observe(stage);
+    } else {
+      stageInView = true;
+      renderSlidePositions(0, false);
+    }
   }
 
   initProjectsCoverflow();
@@ -2116,7 +2136,7 @@ document.addEventListener('DOMContentLoaded', () => {
     phoneVideo.muted = true;
     phoneVideo.playsInline = true;
     phoneVideo.setAttribute('webkit-playsinline', 'true');
-    phoneVideo.play().catch(() => {});
+    // Playback starts when it scrolls into view (see section 28)
 
     function togglePhonePlayback() {
       if (typeof audioFx !== 'undefined') audioFx.playClick();
@@ -2151,53 +2171,59 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   initPhoneMockupController();
 
-  /* ── 28. Universal Mobile Video Autoplay & Intersection Engine ── */
+  /* ── 28. Lazy Video Autoplay Engine ──────────────────────────
+     Looping background videos (data-autoplay) use preload="none" in the
+     HTML, so nothing downloads at page load. Each one starts when it
+     scrolls into view and pauses when it leaves, so only on-screen
+     videos use bandwidth. A video the visitor paused stays paused. */
   function initUniversalMobileVideoAutoplay() {
-    const mediaVideos = document.querySelectorAll('video');
+    const isAutoLoop = (v) =>
+      v.hasAttribute('autoplay') || v.hasAttribute('data-autoplay') ||
+      v.classList.contains('phone-screen-video') || v.classList.contains('nle-monitor-video');
 
-    mediaVideos.forEach(v => {
-      if (v.hasAttribute('autoplay') || v.classList.contains('phone-screen-video') || v.classList.contains('nle-monitor-video')) {
-        v.muted = true;
-        v.playsInline = true;
-        v.setAttribute('webkit-playsinline', 'true');
-        v.play().catch(() => {});
-      }
+    const loopVideos = Array.from(document.querySelectorAll('video')).filter(isAutoLoop);
+    const visible = new Set();
+
+    loopVideos.forEach(v => {
+      v.muted = true;
+      v.playsInline = true;
+      v.setAttribute('webkit-playsinline', 'true');
+      v.addEventListener('playing', () => { v._started = true; });
     });
 
-    if ('IntersectionObserver' in window) {
-      const looperObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          const vid = entry.target;
-          if (entry.isIntersecting) {
-            if (vid.paused && (vid.hasAttribute('autoplay') || vid.classList.contains('phone-screen-video') || vid.classList.contains('nle-monitor-video'))) {
-              vid.muted = true;
-              vid.playsInline = true;
-              vid.play().catch(() => {});
-            }
-          }
-        });
-      }, { threshold: 0.15 });
-
-      mediaVideos.forEach(v => {
-        if (v.hasAttribute('autoplay') || v.classList.contains('phone-screen-video') || v.classList.contains('nle-monitor-video')) {
-          looperObserver.observe(v);
-        }
-      });
-    }
-
-    // Touch, Pointer, and Scroll Gesture Unlocker for iOS Safari and Android Chrome
-    const unlockVideosOnGesture = () => {
-      mediaVideos.forEach(v => {
-        if (v.hasAttribute('autoplay') || v.classList.contains('phone-screen-video') || v.classList.contains('nle-monitor-video')) {
-          if (v.paused) {
-            v.muted = true;
-            v.playsInline = true;
-            v.play().catch(() => {});
-          }
-        }
-      });
+    const startVideo = (v) => {
+      // Start if it never played, or if we paused it for being off screen
+      if (v.paused && (!v._started || v._autoPaused)) {
+        v._autoPaused = false;
+        v.play().catch(() => {});
+      }
     };
 
+    if (!('IntersectionObserver' in window)) {
+      loopVideos.forEach(startVideo);
+      return;
+    }
+
+    const looperObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const vid = entry.target;
+        if (entry.isIntersecting) {
+          visible.add(vid);
+          startVideo(vid);
+        } else {
+          visible.delete(vid);
+          if (!vid.paused) {
+            vid._autoPaused = true;
+            vid.pause();
+          }
+        }
+      });
+    }, { threshold: 0.15 });
+
+    loopVideos.forEach(v => looperObserver.observe(v));
+
+    // iOS Safari / Android Chrome: retry on-screen videos after the first gesture
+    const unlockVideosOnGesture = () => visible.forEach(startVideo);
     ['touchstart', 'touchend', 'pointerdown', 'scroll'].forEach(evt => {
       window.addEventListener(evt, unlockVideosOnGesture, { passive: true, once: true });
     });

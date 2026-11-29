@@ -842,7 +842,7 @@ document.addEventListener('DOMContentLoaded', () => {
     quickCopyEmailBtn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      const email = 'aldrinabir@gmail.com';
+      const email = 'aldrinabir43@gmail.com';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(() => {
           showToast(`Copied ${email} to clipboard!`);
@@ -858,7 +858,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (drawerInquiryForm) {
     // Inquiries are delivered by FormSubmit (formsubmit.co) to this inbox.
     // The first submission sends a one-time activation email to the inbox.
-    const INQUIRY_EMAIL = 'aldrinabir@gmail.com';
+    const INQUIRY_EMAIL = 'aldrinabir43@gmail.com';
     const INQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${INQUIRY_EMAIL}`;
     const submitBtn = document.getElementById('drawerSubmitBtn');
     const submitLabel = document.getElementById('drawerSubmitLabel');

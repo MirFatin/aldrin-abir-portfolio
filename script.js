@@ -958,17 +958,19 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── 15. Service Detail Slide-Over Drawer Modal ────────────── */
   const serviceData = {
     production: {
-      eyebrow: 'CINEMATOGRAPHY & LIGHTING',
-      title: 'Commercial & Social Video Production',
-      summary: 'From concept and shot-listing to final on-set filming, we capture cinematic 4K footage engineered to make your brand look world-class across platforms.',
+      title: 'Talking Head Videos & Product Videography',
+      summary: 'I shoot and edit talking head videos and high-impact product showcases for brands, businesses, and creators. I help you deliver your message clearly on camera and bring your products to life with striking hero shots, detailed close-ups, and footage that shows how they work.',
+      includedTitle: 'What’s included',
       checklist: [
-        '4K multi-angle cinematography & camera direction',
-        'Studio lighting, wireless lavalier & boom sound recording',
-        'Storyboarding, concept direction & talent framing',
-        'High-resolution B-roll packages & product hero closeups',
-        'Platform-compliant filming for both 16:9 and 9:16 vertical'
+        'Talking head filming with professional lighting, clear audio, and on-camera direction',
+        'Product showcase filming with styled hero shots, detail close-ups, and in-use demonstrations',
+        'Video editing with purposeful pacing, colour correction, and audio cleanup',
+        'Captions for spoken content and on-screen text to highlight key product features',
+        'Widescreen and vertical edits for YouTube, websites, and social media'
       ],
-      outcome: 'Pristine, broadcast-grade footage captured right the first time, giving you a comprehensive asset library ready for high-retention post-production.',
+      outcomeTitle: 'What you’ll receive',
+      outcome: 'Ready-to-publish talking head videos and product showcases, delivered in the formats you need for your website, online store, and social channels.',
+      ctaLabel: 'Start a Video Project',
       checkboxValue: 'Video Production'
     },
     editing: {
@@ -1052,6 +1054,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const serviceDrawerOutcome = document.getElementById('serviceDrawerOutcome');
   const serviceDrawerCtaBtn = document.getElementById('serviceDrawerCtaBtn');
   const serviceDrawerCtaLabel = document.getElementById('serviceDrawerCtaLabel');
+  const serviceDrawerIncludedTitle = document.getElementById('serviceDrawerIncludedTitle');
+  const serviceDrawerOutcomeTitle = document.getElementById('serviceDrawerOutcomeTitle');
 
   let currentActiveServiceId = null;
 
@@ -1065,7 +1069,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (serviceDrawerTitle) serviceDrawerTitle.textContent = data.title;
     if (serviceDrawerSummary) serviceDrawerSummary.textContent = data.summary;
     if (serviceDrawerOutcome) serviceDrawerOutcome.textContent = data.outcome;
-    if (serviceDrawerCtaLabel) serviceDrawerCtaLabel.textContent = `Start a Project with ${data.checkboxValue}`;
+    if (serviceDrawerCtaLabel) serviceDrawerCtaLabel.textContent = data.ctaLabel || `Start a Project with ${data.checkboxValue}`;
+    // Optional per-service section headings (others keep the defaults)
+    if (serviceDrawerIncludedTitle) serviceDrawerIncludedTitle.textContent = data.includedTitle || "WHAT'S INCLUDED";
+    if (serviceDrawerOutcomeTitle) serviceDrawerOutcomeTitle.textContent = data.outcomeTitle || 'WHAT YOU END UP WITH';
 
     if (serviceDrawerChecklist) {
       serviceDrawerChecklist.innerHTML = '';

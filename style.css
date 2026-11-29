@@ -3489,6 +3489,7 @@ body.cursor-play .cursor-label {
   letter-spacing: var(--tracking-heading);
   line-height: var(--lh-tight);
   margin-bottom: var(--space-4);
+  padding-right: 3rem; /* keep long titles clear of the close button */
 }
 
 .service-drawer-summary {

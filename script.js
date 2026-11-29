@@ -984,7 +984,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'Cinematic color grading & contrast curve balancing',
         'Platform-optimized exports in 9:16, 16:9, and 1:1 ratios'
       ],
-      outcome: 'Content that stops the scroll within 3 seconds, sustains audience watch-time, and drives viewers to take immediate action.',
+      outcomeTitle: 'What you will receive',
+      outcome: 'Ready-to-publish videos edited to grab attention of audience, keep viewers watching, and give them a clear reason to take the next step.',
       checkboxValue: 'Video Editing'
     },
     content: {

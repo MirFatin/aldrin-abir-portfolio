@@ -1499,7 +1499,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.setAttribute('aria-selected', 'true');
 
         if (filter === 'all') {
-          showToast('Showing all 9 production reels');
+          showToast(`Showing all ${slides.length} production reels`);
           return;
         }
 
@@ -1601,7 +1601,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ── 19. Project Case Study Slide-Over Drawer with Cinema Player (9 Canva Reels) ── */
+  /* ── 19. Project Case Study Slide-Over Drawer with Cinema Player (10 Reels) ── */
   const projectCaseStudies = [
     {
       idx: 0,
@@ -1773,51 +1773,75 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       idx: 7,
-      title: "Clinical Aesthetics",
-      category: "Educational Talking-Head",
+      title: "Migraine Treatment Explainer",
+      category: "Medical Talking-Head",
       eyebrow: "HEALTHCARE & EXPERT AUTHORITY",
-      tagline: "Clean, authoritative medical talking-head production featuring picture-in-picture visual callouts and clarity-first captions.",
-      image: "assets/proj_8_doctor_poster.jpg",
-      video: "assets/proj_8_doctor.mp4",
-      sensor: "Sony FX3 · Dual-Lav Broadcast Audio Chain",
+      tagline: "71-second doctor explainer on Botox treatment for chronic migraine, edited for clarity with bilingual Bangla and English captions.",
+      image: "assets/proj_10_migraine_poster.jpg",
+      video: "assets/proj_10_migraine.mp4",
+      sensor: "Vertical 9:16 · Clinic Interior Lighting · Natural Skin Tones",
       palette: [
-        { hex: '#0B131E', name: 'Clinical Slate' },
-        { hex: '#0EA5E9', name: 'Medical Cyan' },
-        { hex: '#E2E8F0', name: 'Lab Coat White' },
-        { hex: '#F43F5E', name: 'Callout Accent' },
-        { hex: '#FFFFFF', name: 'Pure Key' }
+        { hex: '#43363F', name: 'Clinic Chair Brown' },
+        { hex: '#C6CAD3', name: 'Soft Wall Grey' },
+        { hex: '#D1D8EA', name: 'Window Daylight' },
+        { hex: '#9FF5EE', name: 'Caption Mint' },
+        { hex: '#FFFFFF', name: 'Lab Coat White' }
       ],
       metrics: [
-        { val: "44s", lbl: "Expert Breakdown" },
-        { val: "Crystal", lbl: "De-Essed Voice Master" },
-        { val: "PiP", lbl: "Visual Evidence Overlays" }
+        { val: "71s", lbl: "Expert Explainer" },
+        { val: "Bangla + EN", lbl: "Bilingual Captions" },
+        { val: "3D", lbl: "Medical Visual Inserts" }
       ],
-      description: "Healthcare and specialist creators rely on trust and clarity. We paired flattering clinical lighting and pristine vocal mastering with dynamic picture-in-picture visual callouts that illustrate medical points in real time.",
-      tags: ["Healthcare Content", "Visual Callout Boxes", "Broadcast Vocal Chain", "Clean Typography", "Expert Positioning"]
+      description: "Medical topics only land when viewers can follow every point. The edit pairs the doctor's explanation with word-timed bilingual captions and animated medical visuals, like the brain insert, so a complex treatment stays easy to understand.",
+      tags: ["Healthcare Content", "Bilingual Captions", "Medical Visual Inserts", "Talking-Head Edit", "Expert Positioning"]
     },
     {
       idx: 8,
-      title: "Creator Narrative",
-      category: "Storytelling & Sound Design",
-      eyebrow: "LONG-FORM RETENTION REEL",
-      tagline: "74-second narrative creator reel demonstrating sustained storytelling pacing, B-roll cutaways, and emotional music swells.",
-      image: "assets/proj_9_is_the_day_poster.jpg",
-      video: "assets/proj_9_is_the_day.mp4",
-      sensor: "Sony FX3 · 24fps Narrative Cadence",
+      title: "Skincare Specialist",
+      category: "Dermatology Talking-Head",
+      eyebrow: "DERMATOLOGY & SKINCARE EDUCATION",
+      tagline: "106-second dermatology explainer covering sunblock and PRF treatment, built around punchy keyword captions and B-roll cutaways.",
+      image: "assets/proj_11_skincare_poster.jpg",
+      video: "assets/proj_11_skincare.mp4",
+      sensor: "Vertical 9:16 · Multi-Location Clinic Setups",
       palette: [
-        { hex: '#090A0F', name: 'Cinema Black' },
-        { hex: '#1F2937', name: 'Moody Midtone' },
-        { hex: '#60A5FA', name: 'Rim Light Blue' },
-        { hex: '#FBBF24', name: 'Tungsten Practical' },
-        { hex: '#F9FAFB', name: 'Soft Highlight' }
+        { hex: '#686071', name: 'Muted Plum Shadow' },
+        { hex: '#B6A5BA', name: 'Soft Mauve' },
+        { hex: '#E5F2FC', name: 'Clean Highlight' },
+        { hex: '#F0475A', name: 'Keyword Red' },
+        { hex: '#FFFFFF', name: 'Lab Coat White' }
       ],
       metrics: [
-        { val: "74s", lbl: "Narrative Arc" },
-        { val: "Multi-Layer", lbl: "Music & SFX Stems" },
-        { val: "4K", lbl: "Cinema Grade" }
+        { val: "106s", lbl: "Long-Form Reel" },
+        { val: "Keyword", lbl: "Highlight Captions" },
+        { val: "B-Roll", lbl: "Treatment Cutaways" }
       ],
-      description: "Holding viewer attention across a 74-second vertical video requires deliberate narrative rhythm. We structured the edit around curiosity loops, expressive typography, and dynamic audio ducking.",
-      tags: ["Narrative Storytelling", "Curiosity Loops", "Audio Ducking", "Dynamic Captions", "Creator Growth"]
+      description: "A longer educational reel needs variety to hold attention. The edit moves between several clinic setups, cuts to treatment B-roll, and lands key terms like SUNBLOCK and PRF as bold on-screen keywords so the main advice sticks.",
+      tags: ["Dermatology", "Keyword Captions", "B-Roll Cutaways", "Multi-Setup Edit", "Patient Education"]
+    },
+    {
+      idx: 9,
+      title: "Creator Explainer",
+      category: "Kinetic Caption Reel",
+      eyebrow: "CREATOR TALKING-HEAD",
+      tagline: "24-second creator reel with fast kinetic captions that animate word by word to keep the pace high.",
+      image: "assets/proj_12_creator_poster.jpg",
+      video: "assets/proj_12_creator.mp4",
+      sensor: "Vertical 9:16 · Studio Desk Setup · Moody Practicals",
+      palette: [
+        { hex: '#121213', name: 'Studio Black' },
+        { hex: '#2C2D2C', name: 'Charcoal Shirt' },
+        { hex: '#351A2C', name: 'Magenta Backlight' },
+        { hex: '#F5C518', name: 'Hook Caption Yellow' },
+        { hex: '#FFFFFF', name: 'Caption White' }
+      ],
+      metrics: [
+        { val: "24s", lbl: "Short-Form Reel" },
+        { val: "Word-by-Word", lbl: "Kinetic Captions" },
+        { val: "Hook-First", lbl: "Opening Structure" }
+      ],
+      description: "Short-form creators need the first second to count. The edit opens on a bold hook caption, then keeps momentum with word-by-word kinetic captions and blur reveals timed to the speaker's delivery.",
+      tags: ["Creator Content", "Kinetic Captions", "Hook-First Edit", "Short-Form", "Talking-Head"]
     }
   ];
 

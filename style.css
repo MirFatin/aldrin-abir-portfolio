@@ -2223,6 +2223,58 @@ body.cursor-play .cursor-label {
   line-height: 1.45;
 }
 
+/* Compact campaign card text on tablets/phones. Placed after the base
+   rules above so it actually overrides them (the earlier media blocks
+   lose to the base rules because they come first). */
+@media (max-width: 768px) {
+  .campaign-card-meta {
+    padding: 0.7rem 0.75rem 0.8rem;
+    gap: 0.3rem;
+  }
+  .meta-tag-row {
+    gap: 0.3rem;
+  }
+  .campaign-tag-badge,
+  .campaign-stat-badge {
+    font-size: 0.55rem;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    line-height: 1.3;
+  }
+  .campaign-client-title {
+    font-size: 0.92rem;
+    line-height: 1.2;
+    margin-top: 0.1rem;
+  }
+  .campaign-client-sub {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  .campaign-card-meta {
+    padding: 0.55rem 0.55rem 0.65rem;
+    gap: 0.25rem;
+  }
+  .campaign-tag-badge,
+  .campaign-stat-badge {
+    font-size: 0.5rem;
+    padding: 0.12rem 0.32rem;
+  }
+  .campaign-client-title {
+    font-size: 0.82rem;
+  }
+  .campaign-client-sub {
+    font-size: 0.66rem;
+  }
+}
+
 /* ═══════════════════════════════════════════════════════════
    SLIDE 5 · EDIT WITH AI
 ═══════════════════════════════════════════════════════════ */

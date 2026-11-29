@@ -990,7 +990,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     content: {
       eyebrow: 'VISUAL DESIGN & CONVERSION',
-      title: 'Static Social Creatives & High-CTR Ads',
+      title: 'Visual Design Static Creatives & High-CTR Ads',
       summary: 'Eye-catching static visual assets designed specifically for Instagram feeds, LinkedIn thought leadership, and Meta paid advertising campaigns.',
       checklist: [
         'Multi-slide educational and narrative Instagram carousels',

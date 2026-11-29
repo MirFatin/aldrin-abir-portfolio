@@ -1013,6 +1013,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Social media avatars, banners, and digital asset templates',
         'Comprehensive Brand Book that your team can actually execute'
       ],
+      outcomeTitle: 'What you receive',
       outcome: 'A distinct, unmistakable identity that your market instantly recognizes before reading your name.',
       checkboxValue: 'Brand Identity'
     },

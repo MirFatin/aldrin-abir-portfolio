@@ -4937,6 +4937,11 @@ body.cursor-play .cursor-label {
   margin-top: var(--space-2);
 }
 
+.drawer-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
 .drawer-submit-btn {
   flex: 1;
   display: inline-flex;

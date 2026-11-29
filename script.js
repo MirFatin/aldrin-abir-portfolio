@@ -856,29 +856,87 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (drawerInquiryForm) {
-    drawerInquiryForm.addEventListener('submit', (e) => {
+    // Inquiries are delivered by FormSubmit (formsubmit.co) to this inbox.
+    // The first submission sends a one-time activation email to the inbox.
+    const INQUIRY_EMAIL = 'aldrinabir@gmail.com';
+    const INQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${INQUIRY_EMAIL}`;
+    const submitBtn = document.getElementById('drawerSubmitBtn');
+    const submitLabel = document.getElementById('drawerSubmitLabel');
+    let sending = false;
+
+    function openMailFallback(subjectText, bodyText) {
+      window.location.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+    }
+
+    drawerInquiryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('inquiryName')?.value || '';
-      const contact = document.getElementById('inquiryContact')?.value || '';
-      const budget = document.getElementById('inquiryBudget')?.value || '';
-      const brief = document.getElementById('inquiryBrief')?.value || '';
-      
-      const services = Array.from(document.querySelectorAll('input[name="services"]:checked'))
-        .map(cb => cb.value)
-        .join(', ') || 'Video Editing';
+      if (sending) return;
 
-      const subject = encodeURIComponent(`Project Inquiry from ${name} (${services})`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nContact: ${contact}\nServices: ${services}\nEstimated Budget: ${budget}\n\nProject Brief:\n${brief}`
-      );
-
-      showToast('Opening your email client with your project brief...', 4000);
-      
-      setTimeout(() => {
-        window.location.href = `mailto:aldrinabir@gmail.com?subject=${subject}&body=${body}`;
+      // Bots fill the hidden field; silently pretend success
+      const honey = document.getElementById('inquiryHoney');
+      if (honey && honey.value) {
         closeContactDrawer();
         drawerInquiryForm.reset();
-      }, 700);
+        return;
+      }
+
+      const name = document.getElementById('inquiryName')?.value.trim() || '';
+      const contact = document.getElementById('inquiryContact')?.value.trim() || '';
+      const budget = document.getElementById('inquiryBudget')?.value || '';
+      const brief = document.getElementById('inquiryBrief')?.value.trim() || '';
+      const services = Array.from(document.querySelectorAll('input[name="services"]:checked'))
+        .map(cb => cb.value)
+        .join(', ') || 'Not specified';
+
+      const subjectText = `Project Inquiry from ${name} (${services})`;
+      const bodyText = `Name: ${name}\nContact: ${contact}\nServices: ${services}\nEstimated Budget: ${budget}\n\nProject Brief:\n${brief}`;
+
+      const payload = {
+        _subject: subjectText,
+        _template: 'table',
+        _captcha: 'false',
+        'Name / Organization': name,
+        'Email or WhatsApp': contact,
+        'Services': services,
+        'Estimated Budget': budget,
+        'Project Brief & Timeline': brief || '(none)'
+      };
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload._replyto = contact;
+
+      sending = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Sending…';
+
+      let delivered = false;
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        const res = await fetch(INQUIRY_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        const data = await res.json().catch(() => ({}));
+        delivered = res.ok && (data.success === true || data.success === 'true');
+      } catch (err) {
+        delivered = false;
+      }
+
+      sending = false;
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Send Project Inquiry';
+
+      if (delivered) {
+        showToast(`Thanks${name ? ', ' + name.split(' ')[0] : ''}! Your inquiry was sent. Aldrin will get back to you soon.`, 5000);
+        closeContactDrawer();
+        drawerInquiryForm.reset();
+      } else {
+        // Never lose an inquiry: fall back to the visitor's email app
+        showToast('Couldn\u2019t send automatically. Opening your email app instead…', 4000);
+        setTimeout(() => openMailFallback(subjectText, bodyText), 700);
+      }
     });
   }
 

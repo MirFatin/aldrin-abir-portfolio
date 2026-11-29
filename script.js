@@ -975,7 +975,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     editing: {
       eyebrow: 'POST-PRODUCTION & STORYTELLING',
-      title: 'Retention-Driven Creative Video Editing',
+      title: 'Post-Production, Storytelling & Creative Video Editing',
       summary: 'We transform raw footage into viral-ready short-form reels, high-converting social ads, and compelling long-form YouTube episodes optimized for algorithmic watch time.',
       checklist: [
         'Dynamic pacing, narrative rhythm & hook-first structuring',
